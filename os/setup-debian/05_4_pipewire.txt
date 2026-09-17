@@ -1,8 +1,11 @@
-sudo apt install pipewire pipewire-audio-client-libraries pipewire-pulse wireplumber
+# check status audio
+pactl info
+
+sudo apt install pipewire pipewire-alsa pipewire-pulse wireplumber
 sudo reboot
 
 systemctl --user status pipewire pipewire-pulse wireplumber
-pactl info
+wpctl status
 
 sudo apt remove --purge pulseaudio
 sudo apt autoremove

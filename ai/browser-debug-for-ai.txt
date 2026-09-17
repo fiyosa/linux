@@ -8,7 +8,9 @@
 netstat -ano | findstr 9222
 
 # kill process. change 12345 from port in netstat
-taskkill /pid 12345 /f
+taskkill /f /pid 12345
+
+# =====================================================
 
 # remove folder debug browser edge
 rmdir /s /q "%USERPROFILE%\DebugBrowserEdge"

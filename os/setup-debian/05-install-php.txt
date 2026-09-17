@@ -1,0 +1,53 @@
+# install php with switch version (Debian)
+
+https://www.php.net/downloads.php?os=linux&osvariant=linux-debian&version=8.5
+
+sudo apt update
+sudo apt install -y lsb-release ca-certificates curl
+sudo curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
+sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
+sudo tee /etc/apt/sources.list.d/php.sources <<EOF
+Types: deb
+URIs: https://packages.sury.org/php/
+Suites: $(lsb_release -sc)
+Components: main
+Signed-By: /usr/share/keyrings/debsuryorg-archive-keyring.gpg
+EOF
+sudo apt update
+
+PHP_VERSION=8.5
+sudo apt install \
+php${PHP_VERSION} \
+php${PHP_VERSION}-cli \
+php${PHP_VERSION}-common \
+php${PHP_VERSION}-{bcmath,curl,gd,intl,mbstring,mysql,pgsql,readline,redis,sqlite3,xml,zip}
+
+sudo update-alternatives --config php
+
+curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer
+composer -V
+
+===============================================================
+# delete version a version php
+
+dpkg -l | grep php | awk '{print $2}'
+
+PHP_VERSION=8.5
+sudo apt remove --purge "php${PHP_VERSION}*" libapache2-mod-php${PHP_VERSION}
+sudo apt autoremove
+sudo rm -rf /etc/php/${PHP_VERSION}
+sudo rm -rf /var/lib/php/modules/${PHP_VERSION}
+hash -r
+
+sudo update-alternatives --config php
+
+===============================================================
+# install composer
+
+sudo apt remove --purge composer
+sudo rm /usr/local/bin/composer
+hash -r
+
+curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer
+
+composer -V
