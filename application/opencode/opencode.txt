@@ -1,0 +1,71 @@
+# ~/.config\opencode\opencode.jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [ "AGENTS.md" ],
+  "experimental": {
+    "todo": true
+  },
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "*", "effect": "allow" },
+  ],
+  "providers": {
+    "opencode": {
+      "models": {
+        "deepseek-v4.1-flash-free": {
+          "limit": { "context": 84000 }
+        }
+      }
+    },
+    "9router": {
+      "name": "9router",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://9router.fiyosa.my.id/v1"
+      },
+      "models": {
+        "vscode": {
+          "modelID": "vscode",
+          "name": "vscode",
+          "capabilities": { "tools": true },
+          "limit": { "context": 84000, "output": 8192 }
+        }
+      }
+    },
+  },
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "disabled": false
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@latest", "--browser", "msedge"],
+        "disabled": true
+      },
+	  "codegraph": {
+        "type": "local",
+        "command": ["codegraph", "serve", "--mcp", "--no-watch"],
+        "disabled": true
+      },
+      "firecrawl-mcp": {
+        "type": "local",
+        "command": ["npx", "-y", "firecrawl-mcp"],
+        "env": { "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}" },
+		"disabled": true
+      }
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 20000 },
+    "buffer": 4000,
+  },
+}

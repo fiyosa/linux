@@ -5,12 +5,20 @@ docker run -d \
   -p 3000:3000 \
   -v ~/docker/dbgate:/root/.dbgate \
   dbgate/dbgate:7.1.8-alpine
+  
+podman run -d \
+--name pgweb \
+--restart=unless-stopped \
+-p 8081:8081 \
+sosedoff/pgweb
+
+# ====================================================
 
 docker run -d \
 	--name postgresql \
 	--restart=unless-stopped \
 	-p 5432:5432 \
-	-v ~/docker/postgresql:/var/lib/postgresql/data \
+	-v ~/docker/postgresql:/var/lib/postgresql \
 	-e POSTGRES_USER=postgres \
 	-e POSTGRES_PASSWORD=postgres \
 	postgres:18-alpine3.23

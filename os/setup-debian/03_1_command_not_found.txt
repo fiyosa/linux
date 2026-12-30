@@ -1,4 +1,5 @@
 sudo apt install -y command-not-found
+sudo apt update
 sudo update-command-not-found
 
 vim .zshrc

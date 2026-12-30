@@ -1,0 +1,55 @@
+vim ~/.bashrc
+# =======================
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
+# =======================
+
+source ~/.bashrc
+
+sudo loginctl enable-linger $USER
+systemctl --user enable --now podman-restart.service
+systemctl --user enable --now podman.socket
+
+mkdir -p ~/podman/portainer
+
+podman run -d \
+--name portainer \
+--restart=always \
+-p 9000:9000 \
+-v /run/user/$(id -u)/podman/podman.sock:/var/run/docker.sock \
+-v ~/podman/portainer:/data \
+docker.io/portainer/portainer-ce:alpine
+
+podman restart portainer
+
+podman ps
+podman logs portainer-rootless
+
+# ==========================================================
+
+## CREATE IP INTERNAL 10.88.0.1
+
+sudo ip addr del 10.88.0.1/32 dev lo
+
+sudo vim /etc/systemd/system/ip-internal.service
+# ====================== START
+[Unit]
+Description=IP internal untuk container
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c '/usr/sbin/ip link add dummy0 type dummy 2>/dev/null; /usr/sbin/ip addr replace 10.88.0.1/32 dev dummy0; /usr/sbin/ip link set dummy0 up'
+ExecStop=-/usr/sbin/ip link del dummy0
+
+[Install]
+WantedBy=multi-user.target
+# ====================== STOP
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now ip-internal.service
+
+ip -4 -br addr
+ip a show lo
+systemctl is-active ip-internal.service

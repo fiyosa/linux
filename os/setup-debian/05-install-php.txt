@@ -17,10 +17,9 @@ sudo apt update
 
 PHP_VERSION=8.5
 sudo apt install \
-php${PHP_VERSION} \
 php${PHP_VERSION}-cli \
 php${PHP_VERSION}-common \
-php${PHP_VERSION}-{bcmath,curl,gd,intl,mbstring,mysql,pgsql,readline,redis,sqlite3,xml,zip}
+php${PHP_VERSION}-{bcmath,curl,gd,intl,mbstring,mysql,pgsql,readline,redis,sqlite3,xml,zip,sodium}
 
 sudo update-alternatives --config php
 

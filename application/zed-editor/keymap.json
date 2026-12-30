@@ -22,7 +22,8 @@
     "context": "Editor",
     "bindings": {
       "alt-shift-i": "editor::SplitSelectionIntoLines",
-      "alt-z": "editor::ToggleSoftWrap"
+      "alt-z": "editor::ToggleSoftWrap",
+	  "ctrl-shift-c": "editor::CopyFileLocation"
     }
   }
 ]

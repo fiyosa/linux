@@ -1,0 +1,14 @@
+# show menu via hotkey 'super/window'
+- search -> setting manager -> kerboard -> add -> xfce4-popup-whiskermenu -> type 'super/window'
+
+# disable sound beeb:
+- open terminal then run:
+sudo rmmod pcspkr
+echo "blacklist pcspkr" | sudo tee /etc/modprobe.d/nobeep.conf
+
+# warning while 'sudo apt update' created after the --not-after date :
+date
+timedatectl
+sudo apt install systemd-timesyncd
+sudo systemctl enable --now systemd-timesyncd
+sudo timedatectl set-timezone Asia/Jakarta

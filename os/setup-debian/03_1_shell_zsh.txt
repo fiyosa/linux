@@ -55,6 +55,8 @@ autoload -Uz compinit && compinit
 # ============================================
 # Key bindings
 # ============================================
+bindkey '^[[1;5C' forward-word      # Ctrl+Right
+bindkey '^[[1;5D' backward-word     # Ctrl+Left
 bindkey '^[[C' forward-word         # Ctrl+Right
 bindkey '^[[D' backward-word        # Ctrl+Left
 bindkey '^[OC' forward-char         # Right

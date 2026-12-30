@@ -35,7 +35,10 @@
   "terminal": {
     "dock": "bottom",
     "shell": {
-      "program": "C:/Program Files/Git/bin/bash.exe",
+      "with_arguments": {
+        "program": "C:/Program Files/Git/bin/bash.exe",
+        "args": ["--login", "-i"],
+      },
     },
   },
   "auto_update": false,
@@ -49,15 +52,91 @@
   "outline_panel": { "dock": "right" },
   "telemetry": { "diagnostics": false, "metrics": false },
   "minimap": { "show": "never" },
-  "ui_font_size": 15,
-  "buffer_font_size": 12,
 
   "project_panel": { "dock": "right" },
-  "indent_guides": { "enabled": true },
+  "indent_guides": { "enabled": true },  
+  "ui_font_size": 15,
+  "buffer_font_size": 12,
   "tab_size": 2,
+  "hard_tabs": false,
 
   "format_on_save": "on",
-
+  
+  "show_completions_on_input": true,
+  "show_completion_documentation": true,
+  "completions": {
+    "words": "fallback",
+  },
+  "languages": {
+    "JSON": {
+      "language_servers": [
+        //
+        "!json-language-server",
+        "...",
+      ],
+    },
+    "JSONC": {
+      "language_servers": [
+        //
+        "json-language-server",
+        "...",
+      ],
+    },
+    "PHP": {
+      "language_servers": [
+        "!phpactor",
+        "!phpantom",
+        "!phptools",
+        "intelephense",
+        "!tailwindcss-language-server",
+        "!vtsls",
+        "...",
+      ],
+    },
+    "JavaScript": {
+      "language_servers": [
+        "!eslint",
+        "!typescript-language-server",
+        "!tailwindcss-language-server",
+        "!vtsls",
+        "...",
+      ],
+      "prettier": { "allowed": true },
+    },
+    "TypeScript": {
+      "language_servers": [
+        "!eslint",
+        "!typescript-language-server",
+        "!tailwindcss-language-server",
+        "!vtsls",
+        "...",
+      ],
+      "prettier": { "allowed": true },
+    },
+    "TSX": {
+      "language_servers": [
+        "!eslint",
+        "!bash-language-server",
+        "!tailwindcss-language-server",
+        "typescript-language-server",
+        "vtsls",
+        "...",
+      ],
+      "prettier": { "allowed": true },
+    },
+    "Vue.js": {
+      "language_servers": [
+        "!eslint",
+        "!typescript-language-server",
+        "!tailwindcss-language-server",
+        "!vue-language-server",
+        "!vtsls",
+        "...",
+      ],
+      "prettier": { "allowed": true },
+    },
+  },
+  
   "languages": {
     "CSS": {
       "language_servers": ["vscode-css-language-server", "..."],
